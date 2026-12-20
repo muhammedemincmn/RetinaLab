@@ -1,14 +1,29 @@
+<div align="center">
+
 # RetinaLab
 
-Retina fotoğraflarında klasik görüntü işleme ile kan damarı segmentasyonu ve
-morfolojik damar analizi. Türkçe, yerel ve GPU gerektirmeyen bir akademik prototip.
-Yapay zekâ modeli, model eğitimi ve epoch yoktur. Tanı veya hastalık risk skoru üretmez.
+**Retina damarlarının haritalanması ve ölçümü**<br>
+Retinal vessel segmentation and measurement
 
-[Proje raporu](docs/RAPOR.md) · [Toplu deney tablosu](docs/results/study_summary.csv)
+[English](#english) · [Türkçe](#türkçe) · [Kullanım kılavuzu](docs/KULLANIM.md) · [Deney sonuçları](docs/results/study_summary.csv)
 
-## Hızlı başlangıç
+![RetinaLab Gabor örneği / Original fundus photograph, binary vessel mask and turquoise overlay](docs/assets/retinalab.png)
 
-Python 3.11 ve [uv](https://docs.astral.sh/uv/getting-started/installation/) ile kurulum
+<sub>Gabor · <a href="https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.retina">scikit-image retina</a> · Mikael Häggström · CC0 1.0</sub>
+
+</div>
+
+## Türkçe
+
+RetinaLab bir retina fotoğrafını alır, damarları arka plandan ayırır ve damar ağının uzunluğunu, tahmini kalınlığını ve kavşak sayısını ölçer. Yukarıdaki örnekte ortadaki beyaz çizgiler Gabor filtresiyle bulunan damarları, sağdaki turkuaz çizgiler aynı bölgelerin fotoğraftaki yerini gösterir.
+
+Uygulama Türkçe arayüzle bilgisayarınızda çalışır. Python ve OpenCV ile klasik görüntü işleme kullanır. GPU veya model eğitimi gerekmez.
+
+### İlk analizinizi yapın
+
+**macOS** — [uv](https://docs.astral.sh/uv/getting-started/installation/) kuruluysa proje klasöründeki **RetinaLab.command** dosyasına çift tıklayın. Başlatıcı ortamı hazırlar ve uygulamayı tarayıcıda açar. İlk kurulum internet bağlantısı gerektirir.
+
+**Terminal** — macOS, Linux veya Windows üzerinde [uv](https://docs.astral.sh/uv/getting-started/installation/) ile çalıştırın.
 
 ```bash
 git clone https://github.com/muhammedemincmn/RetinaLab.git
@@ -17,16 +32,15 @@ uv sync --locked
 uv run streamlit run app.py
 ```
 
-[Uygulamayı açın](http://127.0.0.1:8501). Veri seti kurmadan **Örnek retina**
-seçeneğiyle başlayabilirsiniz. Bu fotoğraf [scikit-image](https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.retina)
-paketinden gelir ve uzman maskesi içermez. Kapatmak için terminalde Ctrl+C kullanın.
+[Uygulamayı açın](http://127.0.0.1:8501) ve **Örnek retina** seçeneğini seçin. Durdurmak için Terminal’de **Ctrl+C** tuşlarına basın.
 
-Ham görüntüler ve uzman maskeleri depoya dahil değildir.
-[Veri hazırlama kılavuzu](data/README.md) ile kendi yerel kopyalarınızı ekleyebilirsiniz.
+1. **Ana Analiz** ekranında Gabor’u seçin. Ayırıcıyı sürükleyerek damar haritasını fotoğrafla karşılaştırın. Bir noktaya çift tıklayıp aynı bölgeyi sekiz işlem aşamasında inceleyin.
+2. **Damar Ölçümleri** ekranında ham ve süzülmüş kavşakları karşılaştırın. Görselli PDF raporunu, ölçüm tablosunu veya PNG maskesini indirin.
+3. **Algoritma Karşılaştırma** ekranında Frangi, Gabor ve Gauss eşleşmiş filtresini yan yana görün. **Akademik Deneyler** ekranında kayıtlı sonuçları inceleyin.
 
-## Deney sonuçları
+### Uzman çizimleriyle ne kadar örtüşüyor?
 
-16 DRIVE görüntüsünde seçilen sabit ayarlarla ölçülen ortalama Dice katsayıları
+Dice katsayısı 1’e yaklaştıkça tahminle uzman maskesinin örtüşmesi artar. Aşağıda her görüntünün Dice değerinin grup ortalaması yer alır. Ayarlar yalnızca 16 DRIVE geliştirme fotoğrafında seçildi.
 
 | Grup | Fotoğraf | Frangi | Gabor | Eşleşmiş filtre |
 |---|---:|---:|---:|---:|
@@ -36,199 +50,69 @@ Ham görüntüler ve uzman maskeleri depoya dahil değildir.
 | CHASE_DB1 uzman 1 | 28 | 0,4095 | **0,6700** | 0,6014 |
 | CHASE_DB1 uzman 2 | 28 | 0,3925 | **0,6534** | 0,5879 |
 
-İki uzman aynı görüntüleri ayrı ayrı değerlendirdi. Dış testte 48 özgün fotoğraf var.
-[Ölçüm tanımları](docs/MORPHOMETRY.md) ve [yöntemler](docs/FILTER_BANKS.md)
-kavşak sayımı, uzunluk ve kalınlık tahminlerinin sınırlarını açıklar.
+STARE ve CHASE_DB1’de iki uzman aynı fotoğrafları değerlendirdi. Dış testte toplam **48 farklı fotoğraf** var. Örnek retina fotoğrafının uzman maskesi yoktur. Ham veri setleri bu depoya dahil değildir.
 
-## Yerel arayüz
+> **Ölçüm sınırları**<br>
+> Uzunluk ve kalınlık piksel cinsindendir. Damar kesişmeleri kavşak olarak sayılabilir. Kısa dalları süzen kural yalnızca DRIVE üzerinde Frangi ile sınandı. RetinaLab akademik bir prototiptir ve tanı koymaz.
 
-Proje klasöründe `uv run streamlit run app.py` komutuyla başlatın.
-[RetinaLab](http://127.0.0.1:8501) yalnızca yerel bilgisayarda açılır.
+[Kullanım ve komutlar](docs/KULLANIM.md) · [Veri setleri](data/README.md) · [Ölçüm yöntemleri](docs/MORPHOMETRY.md) · [Proje raporu](docs/RAPOR.md)
 
-- Ana Analiz ekranında seçimler otomatik uygulanır. Fotoğraf yüklemek için
-  veri seti listesinin son seçeneğini kullanın. Görüntü sınırı 4 megapikseldir.
-- Damar Ölçümleri ekranında kavşakları ve uçları açıp kapatabilir,
-  ölçümleri CSV, maskeyi ve iskeleti PNG olarak indirebilirsiniz.
-- Algoritma Karşılaştırma ve Akademik Deneyler sabit DRIVE v1 profillerini
-  kullanır. Uzman maskesi yoksa referans gerektiren sonuçlar gösterilmez.
-- Veri setleri sekmesindeki DRIVE, STARE ve CHASE_DB1 ortalamaları kayıtlı CSV dosyalarından gelir.
-  ROC, hata analizi ve bileşen deneyi seçili tek görüntüyü kullanır.
-  STARE ve CHASE_DB1 uzmanları ayrı seçimlerdir.
+---
 
-### Görüntü inceleme ve rapor
+## English
 
-- Ana Analiz ekranında sürgünün solunda orijinal, sağında seçili aşama bulunur.
-  Küçük resimlerden birini seçince yakınlaştırma ve konum korunur. Dar ekranlarda
-  aşamalar yatay kaydırılır. Tek görüntü düğmesi seçilen aşamayı tüm alana yayar.
-- Çift tıklayarak bir noktayı büyütün veya + ve − düğmeleriyle 1–8 kat arasında
-  geçiş yapın. Yakınlaşınca sürükleyin. Klavyeyle görüntüye odaklanıp yön
-  tuşlarını kullanın. Sürgüde sol ve sağ oklar ayırıcıyı taşır.
-- Ham ve süzülmüş kavşaklar ayrı gösterilir. Damar Ölçümleri ekranındaki
-  işaretleme seçimi yalnız gösterilen kavşakları değiştirir.
-- Her iki ekrandan **Görselli PDF raporunu indir** ile geçerli ayarların
-  raporunu alın. PDF tam görüntüyü içerir. Yüklemelerde dosya adı yerine
-  piksel verisinden türetilen kısa kimlik kullanılır. Uzman maskesi yoksa
-  başarı skoru verilmez. PDF retina fotoğrafı içerdiği için paylaşmadan önce
-  içeriği kontrol edin.
-- Sağ üst ⋮ menüsünden System, Light veya Dark seçilebilir.
-  Streamlit 1.68 veya üzeri gerekir.
+RetinaLab traces blood vessels in a fundus photograph and measures network length, estimated vessel width and junction count. In the example above, the white mask shows the vessels detected by the Gabor filter. The turquoise overlay shows where those detections fall on the original photograph.
 
-## Deneyleri yeniden çalıştırma
+The app runs locally on your CPU using Python, OpenCV and classical image processing. It requires no GPU or model training. **The interface is in Turkish.** The guide below uses the labels you’ll see on screen.
 
-Yerel veriler ve manifestler hazır olduğunda proje kökünde çalıştırın.
-Bu komutlar sonuç CSV dosyalarını yeniden yazar. Çalışma süreleri değişebilir.
+### Run your first analysis
+
+**macOS** — Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and double-click **RetinaLab.command** in the project folder. It prepares the environment and opens your browser. The first setup requires an internet connection.
+
+**Terminal** — On macOS, Linux or Windows, install [uv](https://docs.astral.sh/uv/getting-started/installation/) and run the following commands.
 
 ```bash
-PYTHONPATH=src uv run python scripts/study.py
-PYTHONPATH=src uv run python scripts/branches.py
-PYTHONPATH=src uv run python scripts/disk_region.py
-```
-
-Kavşak ve disk deneyleri eski DRIVE çıktıları yoksa sabit profillerle yeniden
-karşılaştırma yapar. Kavşak filtresi yalnız Frangi için DRIVE üzerinde sınandı.
-
-## İlk damar segmentasyonu
-
-```bash
-uv run retinalab segment data/manifests/drive_development.json --config configs/frangi_baseline.json
-```
-
-Çıktı gerçek filtre yanıtı, damar maskesi, overlay, hata haritası ve görüntü başına
-Dice/IoU/duyarlılık/ROC-AUC gibi metrikleri içerir. Referans yoksa başarı skoru
-hesaplanmaz. Ayrıntılar ve geliştirme verisine sınırlı parametre seçimi:
-[docs/FRANGI.md](docs/FRANGI.md). Başlangıç profili optimize edilmiş sonuç değildir.
-
-Geliştirme verisinde seçilip sabitlenen ilk profil:
-
-```bash
-uv run retinalab segment data/manifests/drive_validation.json --config configs/frangi_drive_v1.json
-```
-
-İlk 4 görüntülük doğrulamada ortalama Dice 0,741 ve IoU 0,589 ölçüldü;
-bu değerler dış test veya klinik başarı olarak yorumlanmaz.
-Gerçek sonuçlar ve seçim protokolü: [docs/results/frangi_drive_v1.md](docs/results/frangi_drive_v1.md).
-
-## Üç yöntemi karşılaştırma
-
-```bash
-uv run retinalab compare data/manifests/drive_validation.json \
-  --frangi configs/frangi_drive_v1.json \
-  --gabor configs/gabor_drive_v1.json \
-  --matched-filter configs/matched_filter_drive_v1.json
-```
-
-Geliştirme bölümünde seçilmiş ve doğrulamadan önce sabitlenmiş üç profil kullanılır.
-Komut parametre araması yapmaz; aynı görüntülerde yöntem başına metrikler,
-gerçek maske/hata karşılaştırması ve CSV üretir. Yöntemler:
-[docs/FILTER_BANKS.md](docs/FILTER_BANKS.md). Ölçülen sonuçlar:
-[docs/results/methods_drive_v1.md](docs/results/methods_drive_v1.md).
-
-## Kurulum — macOS Apple Silicon
-
-`uv` yüklü olmalıdır: https://docs.astral.sh/uv/getting-started/installation/
-
-Proje klasöründe:
-
-```bash
-uv python install 3.11
+git clone https://github.com/muhammedemincmn/RetinaLab.git
+cd RetinaLab
 uv sync --locked
-uv run retinalab doctor
+uv run streamlit run app.py
 ```
 
-`uv.lock` kesin bağımlılık sürümlerini kaydeder; `.venv` sistem Python'undan ayrıdır.
-OpenCV'nin headless paketi kullanılır; masaüstü pencere bağımlılığı gerekmez.
+[Open the local app](http://127.0.0.1:8501) and choose **Örnek retina** for the bundled example or **Fotoğraf yükle** to upload a photo. Press **Ctrl+C** in the terminal to stop the server.
 
-macOS'ta bu ortamın ilk kurulumunda paket yolunu tanıtan `.pth` dosyasının
-gizli dosya bayrağı nedeniyle Python tarafından atlandığı görüldü ve düzeltildi.
-Yeniden kurulumdan sonra `ModuleNotFoundError: retinalab` görülürse:
+| Screen | What to try |
+|---|---|
+| **Ana Analiz** | Select Gabor and drag the divider to compare the photograph with the overlay. Zoom in up to 8× and inspect the same region across eight processing stages. |
+| **Damar Ölçümleri** | Compare raw and filtered junction counts. Export an illustrated PDF, a CSV of measurements or a PNG mask. |
+| **Algoritma Karşılaştırma** | Compare Frangi, Gabor and Gaussian matched filter masks side by side. With an expert mask, inspect false positives and missed vessels. |
+| **Akademik Deneyler** | Explore recorded results and see how removing individual processing steps affects performance. |
+
+### Agreement with expert annotations
+
+Higher Dice scores indicate greater overlap with the expert mask. Each value is the mean of per-image scores. We selected parameters on 16 DRIVE development images and kept them fixed for validation and external evaluation.
+
+| Group | Images | Frangi | Gabor | Matched filter |
+|---|---:|---:|---:|---:|
+| DRIVE validation | 4 | **0.7410** | 0.7312 | 0.7073 |
+| STARE AH | 20 | **0.6006** | 0.5666 | 0.5655 |
+| STARE VK | 20 | **0.6013** | 0.5717 | 0.5871 |
+| CHASE_DB1 observer 1 | 28 | 0.4095 | **0.6700** | 0.6014 |
+| CHASE_DB1 observer 2 | 28 | 0.3925 | **0.6534** | 0.5879 |
+
+Both observers annotated the same photographs within each external dataset, giving **48 distinct external images**. The demo photo has no expert mask. Raw datasets are excluded from this repository.
+
+> **Limitations**<br>
+> Length and width are measured in pixels. Crossings may appear as junctions. The short-branch filter was evaluated only with Frangi on DRIVE. This research prototype is not intended for diagnosis.
+
+[Per-image results](docs/results/study_images.csv) · [Aggregate results](docs/results/study_summary.csv) · [Filter profiles](configs/) · [Dataset guide in Turkish](data/README.md)
+
+### Development
 
 ```bash
-chflags nohidden .venv/lib/python3.11/site-packages/_editable_impl_retinalab.pth
-uv run retinalab doctor
-```
-
-Alternatif, Python 3.11 ile pip kurulumu:
-
-```bash
-python3.11 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python -m pip install --no-deps -e .
-```
-
-## Gerçek görüntüyle ilk kontrol
-
-```bash
-uv run python scripts/prepare_sample.py
-uv run retinalab preprocess data/sample/retina.png
-```
-
-Örnek, scikit-image'ın gerçek insan retinası fotoğrafıdır; yapay görüntü değildir.
-Kaynak/CC0 lisans bilgisi `data/sample/source.json` dosyasında saklanır.
-Bu örnek DRIVE/STARE/CHASE_DB1 deneylerinin yerine geçmez; referans maskesi yoktur.
-
-Kendi görüntünüz için:
-
-```bash
-uv run retinalab preprocess "/tam/yol/retina.tif" --fov "/tam/yol/fov.gif"
-```
-
-FOV verilmezse yaklaşık FOV çıkarılır ve `fov_source: estimated` olarak işaretlenir.
-Bu tahmin retina doğrulaması değildir; görüntü üzerinde kontrol edilmelidir.
-Destek: tek kareli opak 8-bit RGB/gri PNG, JPEG, TIFF, BMP, PPM ve paletli GIF;
-ayrıca 1-bit ikili PNG maskeler.
-16-bit, şeffaf veya çok kareli girdiler sessizce dönüştürülmeden reddedilir.
-
-`outputs/preprocess-…/` içinde:
-
-- `original.png`: RGB kaynak.
-- `green.png`: yeşil kanalın gri tonlu gösterimi.
-- `contrast.png`: CLAHE sonucu.
-- `denoised.png`: medyan filtre sonucu.
-- `corrected.png`: aydınlatması düzeltilmiş görüntü; damarlar koyu kalır.
-- `fov.png`: verilen veya tahmini görüş alanı.
-- `processing_mask.png`: yalnızca işlem için daraltılan alan, değerlendirme FOV'u değil.
-- `run.json`: parametreler, kaynak özeti (SHA-256), sürümler ve ölçülen işlem süresi.
-
-Her çalıştırma yeni bir klasör oluşturur. Başarı oranı uydurulmaz; bu aşamada
-`evaluation` alanı null'dır. Varsayılan parametreler optimize edilmiş değildir.
-
-Bir koşunun ara görüntülerini yan yana incelemek için:
-
-```bash
-uv run python scripts/preview_preprocessing.py outputs/preprocess-KOSU_KIMLIGI
-```
-
-Bu komut ilgili klasöre `preview.png` kaydeder. Henüz uygulama arayüzü değildir.
-
-Parametreler JSON ile verilebilir:
-
-```json
-{
-  "clahe": true,
-  "clip_limit": 2.0,
-  "tile_grid": 8,
-  "median_size": 3,
-  "background_sigma": 15.0,
-  "fov_threshold": 10,
-  "fov_erosion": 3
-}
-```
-
-```bash
-uv run retinalab preprocess data/sample/retina.png --config ayarlar.json
-uv run retinalab validate-manifest data/manifest.json
-```
-
-Veri eşleştirme biçimi: [data/README.md](data/README.md).
-
-## Kontroller
-
-```bash
-uv run pytest
+uv run pytest -q
 uv run ruff check .
 uv run ruff format --check .
+uv run python scripts/readme_preview.py
 ```
 
-Testlerdeki küçük yapay diziler hata durumları, renk sırası ve maske davranışı
-içindir; gerçek veri veya deney sonucu olarak kullanılmaz.
+The last command recreates the figure above from the [CC0 sample photograph](https://commons.wikimedia.org/wiki/File:Fundus_photograph_of_normal_left_eye.jpg) using the fixed Gabor profile.
