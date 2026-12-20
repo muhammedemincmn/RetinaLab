@@ -5,7 +5,7 @@
 **Retina damarlarının haritalanması ve ölçümü**<br>
 Retinal vessel segmentation and measurement
 
-**[Windows x64 ZIP indir / Download for Windows](https://github.com/muhammedemincmn/RetinaLab/releases/latest/download/RetinaLab-Windows-x64.zip)**
+**[Windows x64 ZIP indir / Download for Windows](https://github.com/muhammedemincmn/RetinaLab/releases/latest/download/RetinaLab-Windows-x64.zip)** · **[macOS ZIP indir / Download for Mac](https://github.com/muhammedemincmn/RetinaLab/releases/latest/download/RetinaLab-macOS.zip)**
 
 [English](#english) · [Türkçe](#türkçe) · [Kullanım kılavuzu](docs/KULLANIM.md) · [Deney sonuçları](docs/results/study_summary.csv)
 
@@ -32,7 +32,13 @@ Uygulama Türkçe arayüzle bilgisayarınızda çalışır. Python ve OpenCV ile
 
 Başlatıcı [uv 0.14.0](https://github.com/astral-sh/uv/releases/tag/0.14.0) aracını indirir, ZIP ve uygulama dosyasının SHA-256 özetlerini doğrular. Python 3.11 ve sabitlenmiş bağımlılıklar proje içindeki `.retinalab-win` klasöründe tutulur. uv ayrıca kullanıcı önbelleğini kullanır. Windows PowerShell gerekir. Dosya imzasızdır. Güvenlik politikası çalıştırmayı engellerse korumaları kapatmayın. Aşağıdaki terminal kurulumunu kullanabilirsiniz.
 
-**macOS** — [uv](https://docs.astral.sh/uv/getting-started/installation/) kuruluysa proje klasöründeki **RetinaLab.command** dosyasına çift tıklayın. Başlatıcı ortamı hazırlar ve uygulamayı tarayıcıda açar. İlk kurulum internet bağlantısı gerektirir.
+**macOS 14+ (Apple Silicon ve Intel)**
+
+1. [Mac paketini indirin](https://github.com/muhammedemincmn/RetinaLab/releases/latest/download/RetinaLab-macOS.zip) ve ZIP’i açın. Python, Git veya Homebrew kurmanız gerekmez.
+2. RetinaLab klasörünü yazılabilir bir konuma taşıyın. **RetinaLab.command** dosyasına çift tıklayın.
+3. İlk açılışta internet gerekir. Tarayıcı açılınca **Örnek retina** seçeneğini deneyin. Terminal’i açık tutun ve bitirince Ctrl+C ile durdurun.
+
+Başlatıcı uv 0.14.0 arşivini ve programını SHA-256 ile doğrular. Python 3.11 ve bağımlılıklar klasör içindeki `.retinalab-mac` dizinine kurulur. Dosya imzasızdır. macOS açılmasını engellerse güvenlik ayarlarını değiştirmeden aşağıdaki terminal kurulumunu kullanın.
 
 **Terminal** — macOS, Linux veya Windows üzerinde [uv](https://docs.astral.sh/uv/getting-started/installation/) ile çalıştırın.
 
@@ -87,7 +93,13 @@ The app runs locally on your CPU using Python, OpenCV and classical image proces
 
 The launcher downloads [uv 0.14.0](https://github.com/astral-sh/uv/releases/tag/0.14.0) and verifies SHA-256 hashes for both the ZIP and the executable. Python 3.11 and the locked dependencies live in `.retinalab-win` inside the project. uv also uses a per-user cache. Windows PowerShell is required. The launcher is unsigned. If security policy blocks it, keep your protections enabled and use the terminal instructions below.
 
-**macOS** — Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and double-click **RetinaLab.command** in the project folder. It prepares the environment and opens your browser. The first setup requires an internet connection.
+**macOS 14+ (Apple Silicon and Intel)**
+
+1. [Download the Mac package](https://github.com/muhammedemincmn/RetinaLab/releases/latest/download/RetinaLab-macOS.zip) and unzip it. No preinstalled Python, Git or Homebrew is required.
+2. Move the RetinaLab folder to a writable location. Double-click **RetinaLab.command**.
+3. The first launch needs internet access. Try **Örnek retina** in your browser. Keep Terminal open and press Ctrl+C there to stop.
+
+The launcher verifies both the uv 0.14.0 archive and executable using SHA-256. Python 3.11 and dependencies go into `.retinalab-mac` in your folder. The launcher is unsigned. If macOS blocks it, keep your security settings and use the terminal instructions below.
 
 **Terminal** — On macOS, Linux or Windows, install [uv](https://docs.astral.sh/uv/getting-started/installation/) and run the following commands.
 

@@ -33,3 +33,6 @@ PROGRESS.md
 
 # Windows launcher runtime
 .retinalab-win/
+
+# macOS launcher runtime
+.retinalab-mac/
