@@ -30,3 +30,6 @@ dist/
 docs/design/
 docs/PROJECT_SPEC.md
 PROGRESS.md
+
+# Windows launcher runtime
+.retinalab-win/
