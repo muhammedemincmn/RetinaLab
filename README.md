@@ -5,6 +5,8 @@
 **Retina damarlarının haritalanması ve ölçümü**<br>
 Retinal vessel segmentation and measurement
 
+**[Windows x64 ZIP indir / Download for Windows](https://github.com/muhammedemincmn/RetinaLab/releases/latest/download/RetinaLab-Windows-x64.zip)**
+
 [English](#english) · [Türkçe](#türkçe) · [Kullanım kılavuzu](docs/KULLANIM.md) · [Deney sonuçları](docs/results/study_summary.csv)
 
 ![RetinaLab Gabor örneği / Original fundus photograph, binary vessel mask and turquoise overlay](docs/assets/retinalab.png)
@@ -20,6 +22,15 @@ RetinaLab bir retina fotoğrafını alır, damarları arka plandan ayırır ve d
 Uygulama Türkçe arayüzle bilgisayarınızda çalışır. Python ve OpenCV ile klasik görüntü işleme kullanır. GPU veya model eğitimi gerekmez.
 
 ### İlk analizinizi yapın
+
+**Windows 10/11 (Intel veya AMD, 64 bit)**
+
+1. [RetinaLab Windows paketini indirin](https://github.com/muhammedemincmn/RetinaLab/releases/latest/download/RetinaLab-Windows-x64.zip). Git veya Python kurmanız gerekmez.
+2. ZIP dosyasına sağ tıklayıp **Tümünü Ayıkla** seçeneğini kullanın. Klasörü yazma izniniz olan kısa bir yola çıkarın.
+3. Klasörün içindeki **RetinaLab.bat** dosyasına çift tıklayın. İlk açılışta internet bağlantısı gerekir. Siyah pencereyi açık tutun.
+4. Tarayıcı açıldığında **Örnek retina** ile başlayın. Sonraki açılışlarda aynı dosyaya çift tıklayın. Kapatmak için komut penceresinde **Ctrl+C** kullanın.
+
+Başlatıcı [uv 0.14.0](https://github.com/astral-sh/uv/releases/tag/0.14.0) aracını indirir, ZIP ve uygulama dosyasının SHA-256 özetlerini doğrular. Python 3.11 ve sabitlenmiş bağımlılıklar proje içindeki `.retinalab-win` klasöründe tutulur. uv ayrıca kullanıcı önbelleğini kullanır. Windows PowerShell gerekir. Dosya imzasızdır. Güvenlik politikası çalıştırmayı engellerse korumaları kapatmayın. Aşağıdaki terminal kurulumunu kullanabilirsiniz.
 
 **macOS** — [uv](https://docs.astral.sh/uv/getting-started/installation/) kuruluysa proje klasöründeki **RetinaLab.command** dosyasına çift tıklayın. Başlatıcı ortamı hazırlar ve uygulamayı tarayıcıda açar. İlk kurulum internet bağlantısı gerektirir.
 
@@ -66,6 +77,15 @@ RetinaLab traces blood vessels in a fundus photograph and measures network lengt
 The app runs locally on your CPU using Python, OpenCV and classical image processing. It requires no GPU or model training. **The interface is in Turkish.** The guide below uses the labels you’ll see on screen.
 
 ### Run your first analysis
+
+**Windows 10/11 (Intel or AMD, 64-bit)**
+
+1. [Download RetinaLab for Windows](https://github.com/muhammedemincmn/RetinaLab/releases/latest/download/RetinaLab-Windows-x64.zip). No preinstalled Git or Python is needed.
+2. Right-click the ZIP, select **Extract All** and choose a short, writable folder path.
+3. Double-click **RetinaLab.bat** inside the extracted folder. Keep the console open. The first launch requires internet access.
+4. When your browser opens, select **Örnek retina**. Double-click the same file for future launches. Press **Ctrl+C** in the console to stop.
+
+The launcher downloads [uv 0.14.0](https://github.com/astral-sh/uv/releases/tag/0.14.0) and verifies SHA-256 hashes for both the ZIP and the executable. Python 3.11 and the locked dependencies live in `.retinalab-win` inside the project. uv also uses a per-user cache. Windows PowerShell is required. The launcher is unsigned. If security policy blocks it, keep your protections enabled and use the terminal instructions below.
 
 **macOS** — Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and double-click **RetinaLab.command** in the project folder. It prepares the environment and opens your browser. The first setup requires an internet connection.
 
