@@ -1,0 +1,28 @@
+name: Windows launcher
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "RetinaLab.bat"
+      - "uv.lock"
+      - "pyproject.toml"
+      - ".github/workflows/windows.yml"
+permissions:
+  contents: read
+jobs:
+  launch:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install and open the example in Streamlit AppTest
+        shell: cmd
+        run: call RetinaLab.bat --check
+      - name: Verify repeat startup without a network connection to uv
+        shell: cmd
+        env:
+          UV_OFFLINE: "1"
+        run: call RetinaLab.bat --check
