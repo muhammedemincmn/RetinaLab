@@ -27,6 +27,7 @@ def build():
             "pyproject.toml",
             "uv.lock",
             "README.md",
+            "LICENSE",
             "src",
             "configs",
             "docs",
@@ -52,7 +53,7 @@ def build():
                     ".html",
                     ".png",
                 }
-                and name != ".python-version"
+                and name not in {".python-version", "LICENSE"}
             ):
                 raise ValueError(name)
             if name.endswith(".png") and name != "docs/assets/retinalab.png":

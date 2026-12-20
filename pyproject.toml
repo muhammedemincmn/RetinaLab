@@ -4,7 +4,9 @@ build-backend = "hatchling.build"
 
 [project]
 name = "retinalab"
-version = "0.1.0"
+version = "0.1.1"
+license = "MIT"
+license-files = ["LICENSE"]
 description = "Klasik görüntü işleme ile retina damar segmentasyonu ve morfolojik analiz"
 readme = "README.md"
 requires-python = ">=3.11,<3.12"

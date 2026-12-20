@@ -76,6 +76,10 @@ STARE ve CHASE_DB1’de iki uzman aynı fotoğrafları değerlendirdi. Dış tes
 
 ---
 
+### Lisans
+
+RetinaLab kodu [MIT lisansı](LICENSE) altındadır. Kodu kullanabilir, değiştirebilir ve dağıtabilirsiniz. Kopyalarda telif ve lisans bildirimini koruyun. DRIVE, STARE, CHASE_DB1, uzman çizimleri, örnek fotoğraf ve üçüncü taraf kütüphaneleri kendi kullanım koşullarına tabidir.
+
 ## English
 
 RetinaLab traces blood vessels in a fundus photograph and measures network length, estimated vessel width and junction count. In the example above, the white mask shows the vessels detected by the Gabor filter. The turquoise overlay shows where those detections fall on the original photograph.
@@ -148,3 +152,7 @@ uv run python scripts/readme_preview.py
 ```
 
 The last command recreates the figure above from the [CC0 sample photograph](https://commons.wikimedia.org/wiki/File:Fundus_photograph_of_normal_left_eye.jpg) using the fixed Gabor profile.
+
+### License
+
+RetinaLab code is available under the [MIT License](LICENSE). You may use, modify and distribute it with the copyright and license notices included. DRIVE, STARE, CHASE_DB1, expert annotations, the sample photograph and third-party libraries remain subject to their respective terms.
