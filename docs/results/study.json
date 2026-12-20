@@ -1,0 +1,28 @@
+{
+  "environment": {
+    "retinalab": "0.1.0",
+    "python": "3.11.17",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "packages": {
+      "numpy": "2.4.6",
+      "opencv-python-headless": "4.14.0.94",
+      "scipy": "1.17.1",
+      "scikit-image": "0.26.0",
+      "scikit-learn": "1.9.1",
+      "streamlit": "1.68.0"
+    }
+  },
+  "profiles": {
+    "frangi": "18f22f529f7063b3dc90f1637f9e33d1afcbd4d539cf5ec0144637420d311841",
+    "gabor": "9ad021265f3900b5b8a7c1f3dd568e3db0007c84f028d5479f060d793bd9d66f",
+    "matched_filter": "11892cfb369218357b43e6b557b4cd111bcea1211b2c7d03e05c9a81408d1ce0"
+  },
+  "manifests": {
+    "drive_validation": "eaf7deec46494781c002d913ff22c5de54f7a332f6754df56d87798fdb786922",
+    "stare_ah": "58a8ad76689f8abb5fe88bd56ac8ba81ef7124daf66da951afcf12ddfee8d9ee",
+    "stare_vk": "5bbfcd60485f5c5fcafd466cc88761e8fc5020d8c007fc303f528d103100310d",
+    "chase_db1_observer1": "7f068d770568ac1645d989b40bae484d7544a6afcb20f741c36ca637c6d8faf2",
+    "chase_db1_observer2": "967d9f020342d8164b1e86fd5ee1828d635436cbad04256e67a67aab8c0d6414"
+  }
+}

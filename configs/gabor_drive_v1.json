@@ -1,0 +1,51 @@
+{
+  "preprocessing": {
+    "clahe": true,
+    "clip_limit": 2.0,
+    "tile_grid": 8,
+    "median_size": 3,
+    "background_sigma": 15.0,
+    "fov_threshold": 10,
+    "fov_erosion": 3
+  },
+  "frangi": {
+    "sigmas": [
+      1.0,
+      2.0,
+      3.0
+    ],
+    "beta": 0.5,
+    "gamma": null
+  },
+  "threshold": {
+    "method": "global",
+    "global_threshold": 0.12,
+    "low": 0.05,
+    "high": 0.15
+  },
+  "morphology": {
+    "opening_radius": 0,
+    "closing_radius": 1,
+    "min_component_size": 30
+  },
+  "gabor": {
+    "sigmas": [
+      1.0,
+      2.0,
+      3.0
+    ],
+    "orientations": 12,
+    "wavelength_ratio": 4.0,
+    "aspect_ratio": 0.5
+  },
+  "matched_filter": {
+    "sigmas": [
+      1.0,
+      2.0,
+      3.0
+    ],
+    "orientations": 12,
+    "length": 9.0
+  },
+  "algorithm": "gabor"
+}

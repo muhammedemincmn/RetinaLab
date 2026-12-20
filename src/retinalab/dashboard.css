@@ -1,0 +1,38 @@
+.stApp{
+ --paper:light-dark(#fff,#142637);
+ --edge:light-dark(#d7e1ec,#34495c);
+ --quiet:light-dark(#50637d,#afc3d3);
+ --teal:light-dark(#006963,#58e1cb);
+ --hover:light-dark(#e3f4f2,#19443f);
+}
+[data-testid="stMainBlockContainer"]{padding:2.8rem 2.1rem 2rem;max-width:1580px}
+[data-testid="stHeader"]{background:transparent;height:2.5rem}
+[data-testid="stSidebar"]{min-width:254px;max-width:275px;border-right:1px solid var(--edge)}
+[data-testid="stSidebarUserContent"]{padding:2.6rem 1rem 1rem}
+[data-testid="stSidebar"] button{justify-content:flex-start;min-height:46px}
+[data-testid="stSidebar"] button[kind=secondary]{border-color:transparent;background:none}
+[data-testid="stSidebar"] button[kind=secondary]:hover{background:var(--hover)}
+[data-testid="stVerticalBlock"]{gap:.72rem}
+[data-testid="stMetric"]{background:var(--paper);border:1px solid var(--edge);padding:.7rem .8rem;border-radius:10px}
+[data-testid="stMetricValue"]{font-size:clamp(1.1rem,1.65vw,1.55rem);font-weight:700;color:var(--teal)}
+[data-testid="stMetricLabel"] p{font-size:.88rem}
+[data-testid="stImage"] img{border-radius:6px}
+[data-testid="stImage"]{margin:auto}
+h1{font-size:clamp(1.5rem,2.2vw,2rem)!important;letter-spacing:-.03em;padding:0 0 .6rem!important}
+h3{font-size:1.12rem!important;padding:0!important}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:1.6rem;line-height:1.15}
+.brand svg{stroke:var(--teal)}
+.brand strong{font-size:25px;letter-spacing:-1px}
+.brand small{display:block;color:var(--quiet);font-size:13px;margin-top:4px}
+[class*="st-key-sheet"],.st-key-controls{background:var(--paper);border-radius:10px}
+@media(max-width:1100px){
+.st-key-measures [data-testid="stHorizontalBlock"]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.st-key-measures [data-testid="stColumn"]{min-width:0!important;width:100%!important}
+}
+@media(max-width:760px){
+[data-testid="stMainBlockContainer"]{padding:3.5rem .85rem 2rem}
+.st-key-controls [data-testid="stHorizontalBlock"],.st-key-measures [data-testid="stHorizontalBlock"]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.st-key-controls [data-testid="stColumn"]{min-width:0!important;width:100%!important}
+.st-key-controls:has([data-testid="stFileUploader"]) [data-testid="stHorizontalBlock"]{grid-template-columns:1fr}
+}
+.brand .eye{display:block;width:44px;height:44px;background:center/contain no-repeat url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NiIgaGVpZ2h0PSI0NiIgdmlld0JveD0iMCAwIDQ4IDQ4IiBmaWxsPSJub25lIgpzdHJva2U9IiMxM2E1OTYiIHN0cm9rZS13aWR0aD0iMi4zIj48cGF0aCBkPSJNMiAyNFEyNCAtNSA0NiAyNFEyNCA1MyAyIDI0WiIvPgo8Y2lyY2xlIGN4PSIyNCIgY3k9IjI0IiByPSIxMSIvPjxwYXRoIGQ9Ik0xNCAyM0wyNCAyNUwzMSAxN00yMyAyNUwyOSAzM00yNiAyMkwyNSAxNU0xOQoyNEwxNyAxOE0yOSAyMEwzNCAyMiIvPjwvc3ZnPg==")}

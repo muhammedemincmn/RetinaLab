@@ -1,0 +1,31 @@
+{
+  "preprocessing": {
+    "clahe": true,
+    "clip_limit": 2.0,
+    "tile_grid": 8,
+    "median_size": 3,
+    "background_sigma": 15.0,
+    "fov_threshold": 10,
+    "fov_erosion": 3
+  },
+  "frangi": {
+    "sigmas": [
+      1.0,
+      2.0,
+      3.0
+    ],
+    "beta": 0.5,
+    "gamma": null
+  },
+  "threshold": {
+    "method": "hysteresis",
+    "global_threshold": 0.1,
+    "low": 0.01,
+    "high": 0.04
+  },
+  "morphology": {
+    "opening_radius": 0,
+    "closing_radius": 1,
+    "min_component_size": 30
+  }
+}

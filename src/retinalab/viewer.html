@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}body{margin:0;font:14px system-ui,sans-serif;color:var(--ink);--ink:#112944;--muted:#486076;--card:#fff;--line:#d1dee7;--accent:#006c64;--selected:#e5f6f3}
+body.dark{--ink:#e6f0f6;--muted:#b0c4d4;--card:#142637;--line:#34495c;--accent:#58e1cb;--selected:#11423e}
+main{display:grid;grid-template-columns:minmax(0,1fr) 255px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;height:100vh}
+article{min-width:0;display:flex;flex-direction:column}
+header,footer{display:flex;align-items:center;gap:6px;padding:9px 13px;flex-wrap:wrap}
+header strong{margin-right:auto;font-size:15px}button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:7px;cursor:pointer;padding:6px 10px;font-weight:600}
+button:hover,button[aria-pressed=true]{color:var(--accent);background:var(--selected);border-color:var(--accent)}
+:focus-visible{outline:3px solid #f0ac44;outline-offset:-3px}
+output{min-width:46px;text-align:center;font-variant-numeric:tabular-nums}
+#view{position:relative;flex:1;background:#060c12;overflow:hidden;touch-action:none;user-select:none;min-height:0}
+#view img{position:absolute;pointer-events:none;max-width:none}
+#layer{position:absolute;inset:0;clip-path:inset(0 0 0 50%)}
+#grip{position:absolute;top:0;bottom:0;width:42px;left:50%;transform:translateX(-50%);cursor:ew-resize;background:linear-gradient(90deg,transparent 48%,white 48% 52%, transparent 52%);display:grid;place-items:center}
+#grip span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:white;color:#00675f;box-shadow:0 1px 9px #0007;font-size:21px}
+.tag{position:absolute;top:12px;padding:5px 9px;color:#f5fffe;background:#001720de;border-radius:5px;font-size:12px;pointer-events:none}
+#left{left:12px}#right{right:12px;color:#8bf5df}
+aside{display:flex;flex-direction:column;border-left:1px solid var(--line);padding:13px;gap:9px;min-height:0}
+#steps{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr);gap:7px;min-height:0;flex:1}
+#steps button{display:flex;align-items:stretch;flex-direction:column;padding:4px;gap:3px;font-size:12px;min-width:0}
+#steps img{border-radius:4px;min-height:0;width:100%;flex:1;object-fit:contain;background:#05090d}
+#info{font-size:12px;line-height:1.45;color:var(--muted);min-height:52px}
+footer{color:var(--muted);font-size:12px;justify-content:space-between}
+footer button{font-size:12px}
+main.single{grid-template-columns:1fr}.single header strong{font-size:13px}.single aside,.single #left,.single #grip,.single #compare{display:none}
+@media(max-width:700px){
+main{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
+main.single{grid-template-rows:1fr}
+aside{border-left:0;border-top:1px solid var(--line);padding:9px;gap:6px;min-width:0}
+#steps{display:flex;overflow-x:auto;min-height:83px;scrollbar-width:thin}
+#steps button{flex:0 0 98px;height:76px}
+#info{min-height:35px}header,footer{padding:7px;gap:4px}header strong{font-size:13px}button{padding:5px 8px}
+}
+</style></head><body>
+<main><article>
+<header><strong id="title">Damar haritası</strong>
+<button id="out" aria-label="Uzaklaştır">−</button><output id="scale">1×</output>
+<button id="in" aria-label="Yakınlaştır">+</button><button id="reset">Sıfırla</button></header>
+<div id="view" tabindex="0" aria-label="Görüntü. Yakınlaşmak için artı, kaydırmak için yön tuşları.">
+<img id="original" alt="Orijinal"><div id="layer"><img id="image" alt=""></div>
+<span class="tag" id="left">Orijinal</span><span class="tag" id="right"></span>
+<div id="grip" tabindex="0" role="slider" aria-label="Orijinal görüntünün payı" aria-valuemin="0" aria-valuemax="100"><span>↔</span></div>
+</div>
+<footer><button id="compare">Tek görüntü</button><span id="hint">Ayırıcıyı sürükle veya çift tıkla.</span></footer>
+</article><aside><strong>İşlem aşamaları</strong><div id="steps"></div><div id="info" aria-live="polite"></div></aside></main>
+<script>
+// Streamlit tema seçimini sayfa yenilenmeden uygular.
+const app=window.frameElement?.closest('.stApp');
+const syncTheme=()=>document.body.classList.toggle('dark',
+ app ? getComputedStyle(app).colorScheme==='dark' : matchMedia('(prefers-color-scheme: dark)').matches);
+syncTheme();
+if(app){
+ const observer=new MutationObserver(syncTheme);
+ observer.observe(app,{attributes:true,attributeFilter:['class','style']});
+ window.addEventListener('pagehide',()=>observer.disconnect(),{once:true});
+}
+const data=VIEW_DATA, get=id=>document.getElementById(id);
+const view=get('view'),orig=get('original'),image=get('image'),grip=get('grip');
+const single=data.steps.length===1;
+let split=50,compare=!single,zoom=1,x=0,y=0,drag=null;
+if(single)document.querySelector('main').className='single';
+orig.src=data.original;
+function draw(){
+ const w=view.clientWidth,h=view.clientHeight,scale=Math.min(w/data.width,h/data.height)*zoom;
+ const iw=data.width*scale,ih=data.height*scale;
+ const clamp=(v,limit)=>Math.sign(v)*Math.min(Math.abs(v),Math.max(0,limit));
+ x=clamp(x,(iw-w)/2); y=clamp(y,(ih-h)/2);
+ for(const el of [orig,image])Object.assign(el.style,{width:iw+'px',height:ih+'px',left:((w-iw)/2+x)+'px',top:((h-ih)/2+y)+'px'});
+ get('scale').textContent=zoom.toLocaleString('tr-TR',{maximumFractionDigits:1})+'×';
+ const edge=compare?split:0;
+ get('layer').style.clipPath='inset(0 0 0 '+edge+'%)';
+ grip.style.left=edge+'%';grip.style.display=compare?'grid':'none';
+ grip.setAttribute('aria-valuenow',Math.round(edge));
+ get('left').hidden=edge*w/100<90;get('right').hidden=single||(100-edge)*w/100<130;
+ get('compare').textContent=compare?'Tek görüntü':'Orijinalle karşılaştır';
+ view.style.cursor=zoom>1?'grab':'default';
+ get('hint').textContent=zoom>1?'Ayrıntıları görmek için görüntüyü sürükle.':compare?'Ayırıcıyı sürükle. Yakınlaştırmak için çift tıkla.':'Yakınlaştırmak için çift tıkla.';
+}
+function magnify(z,px=0,py=0){
+ const next=Math.max(1,Math.min(8,z));
+ x=px+(x-px)*next/zoom;y=py+(y-py)*next/zoom;zoom=next;draw();
+}
+function select(i){
+ const step=data.steps[i];image.src=step.src;image.alt=step.name;
+ get('title').textContent=step.name;get('right').textContent=step.name;get('info').textContent=step.info;
+ [...get('steps').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+}
+if(!single)data.steps.forEach((step,i)=>{
+ const b=document.createElement('button'),im=new Image();im.src=step.src;im.alt='';
+ b.append(im,step.name);b.onclick=()=>select(i);get('steps').append(b);
+});
+select(data.active);
+get('in').onclick=()=>magnify(zoom*1.5);get('out').onclick=()=>magnify(zoom/1.5);
+get('compare').onclick=()=>{compare=!compare;draw()};
+get('reset').onclick=()=>{split=50;compare=!single;magnify(1)};
+function moveSplit(v){split=Math.max(0,Math.min(100,v));draw()}
+grip.onkeydown=e=>{
+ const newValue={ArrowLeft:split-3,ArrowRight:split+3,Home:0,End:100}[e.key];
+ if(newValue!==undefined){e.stopPropagation();e.preventDefault();moveSplit(newValue)}
+};
+view.onkeydown=e=>{
+ if(e.target!==view)return;
+ const actions={ArrowLeft:()=>x+=32,ArrowRight:()=>x-=32,ArrowUp:()=>y+=32,ArrowDown:()=>y-=32,
+ '+':()=>magnify(zoom*1.5),'-':()=>magnify(zoom/1.5),'0':()=>get('reset').click()};
+ if(Object.hasOwn(actions,e.key)){e.preventDefault();actions[e.key]();draw()}
+};
+view.onpointerdown=e=>{
+ if(drag)return;
+ drag={id:e.pointerId,divider:grip.contains(e.target),sx:e.clientX-x,sy:e.clientY-y};
+ view.setPointerCapture(e.pointerId);
+};
+view.onpointermove=e=>{
+ if(!drag||drag.id!==e.pointerId)return;
+ if(drag.divider)moveSplit(100*(e.clientX-view.getBoundingClientRect().left)/view.clientWidth);
+ else{x=e.clientX-drag.sx;y=e.clientY-drag.sy;draw()}
+};
+view.onlostpointercapture=()=>drag=null;
+function pointZoom(e,z){
+ const r=view.getBoundingClientRect();magnify(z,e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2);
+}
+view.ondblclick=e=>{if(!grip.contains(e.target))pointZoom(e,zoom===1?2.5:1)};
+view.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();pointZoom(e,zoom*(e.deltaY>0 ? 0.85 : 1.18))}},{passive:false});
+new ResizeObserver(draw).observe(view);draw();
+</script></body></html>

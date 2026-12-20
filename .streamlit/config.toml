@@ -1,0 +1,23 @@
+[theme]
+baseRadius = "0.55rem"
+
+[theme.light]
+primaryColor = "#006e69"
+textColor = "#102340"
+backgroundColor = "#f3f6f9"
+secondaryBackgroundColor = "#ffffff"
+borderColor = "#d7e1ec"
+
+[theme.dark]
+primaryColor = "#54dac3"
+textColor = "#e6f0f6"
+backgroundColor = "#0a1622"
+secondaryBackgroundColor = "#142637"
+borderColor = "#34495c"
+
+[browser]
+gatherUsageStats = false
+
+[server]
+address = "127.0.0.1"
+headless = true

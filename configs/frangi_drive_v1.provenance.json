@@ -1,0 +1,17 @@
+{
+  "profile": "frangi_drive_v1.json",
+  "selection_date": "2026-12-02",
+  "selection_manifest": "data/manifests/drive_development.json",
+  "selection_image_ids": "DRIVE-21 through DRIVE-36",
+  "selection_criterion": "mean_per_image_dice",
+  "candidate_count": 36,
+  "selected_candidate": 7,
+  "development_mean_dice": 0.7031828139488108,
+  "search_record": "outputs/tuning-frangi-20261202T131622-773764Z/search.json",
+  "validation_manifest": "data/manifests/drive_validation.json",
+  "validation_image_ids": "DRIVE-37 through DRIVE-40",
+  "validation_run": "outputs/frangi-20261202T131731-257877Z",
+  "development_run": "outputs/frangi-20261202T131731-872386Z",
+  "parameters_changed_after_validation": false,
+  "external_test_performed": false
+}

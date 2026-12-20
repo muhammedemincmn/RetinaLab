@@ -1,0 +1,13 @@
+{
+  "algorithm": "matched_filter",
+  "profile": "matched_filter_drive_v1.json",
+  "selection_manifest": "data/manifests/drive_development.json",
+  "selection_manifest_sha256": "3f9891edc0848e9cfda776e18fde13bc0a090e05beb662435e96577143ad6e86",
+  "candidate_count": 36,
+  "selection_criterion": "mean_per_image_dice",
+  "selected_candidate": 4,
+  "development_mean_dice": 0.6984684924063663,
+  "search_record": "outputs/tuning-matched_filter-20261202T144158-016321Z/search.json",
+  "profile_frozen_before_validation": true,
+  "external_test_performed": false
+}
