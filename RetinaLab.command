@@ -40,6 +40,9 @@ else
     fi
     export UV_PROJECT_ENVIRONMENT="$runtime/env" UV_PYTHON_INSTALL_DIR="$runtime/python"
     print 'Python ve paketler hazırlanıyor… / Preparing Python and dependencies…'
+    # Keep large scientific wheels reliable on slower connections.
+    export UV_CONCURRENT_DOWNLOADS="${UV_CONCURRENT_DOWNLOADS:-2}"
+    export UV_HTTP_TIMEOUT="${UV_HTTP_TIMEOUT:-180}"
     "$uv" sync --locked --managed-python --python 3.11 --no-dev --no-install-project
     py="$UV_PROJECT_ENVIRONMENT/bin/python"
 fi
